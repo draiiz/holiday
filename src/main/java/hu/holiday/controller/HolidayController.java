@@ -25,7 +25,7 @@ public class HolidayController {
      */
     @PostMapping
     public ResponseEntity<Holiday> createHoliday(@Valid @RequestBody Holiday holiday){
-        log.info("POST /api/xcite/holidays - Új szabadság kérelem: {}",
+        log.info("POST /api/holidays - Új szabadság kérelem: {}",
                 holiday.getTeamMember().getName());
 
         Holiday created = holidayService.addHoliday(holiday);
@@ -37,7 +37,7 @@ public class HolidayController {
      */
     @GetMapping
     public ResponseEntity<List<Holiday>> getAllHolidays() {
-        log.info("GET /api/xcite/holidays - Összes szabadság");
+        log.info("GET /api/holidays - Összes szabadság");
         List<Holiday> holidays = holidayService.getAllHoliday();
         return ResponseEntity.ok(holidays);
     }
@@ -50,7 +50,7 @@ public class HolidayController {
             @PathVariable Long id,
             @Valid @RequestBody Holiday holiday){
 
-        log.info("PUT /api/xcite/holidays/{} - Szabadság frissítése", id);
+        log.info("PUT /api/holidays/{} - Szabadság frissítése", id);
 
         Holiday updated = holidayService.updateHoliday(holiday, id);
         return ResponseEntity.ok(updated);

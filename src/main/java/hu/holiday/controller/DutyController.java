@@ -25,7 +25,7 @@ public class DutyController {
      */
     @GetMapping("/schedule")
     public ResponseEntity<List<Map<String, Object>>> getOnCallSchedule(){
-        log.info("GET /api/xcite/duties/schedule - Ügyeleti naptár");
+        log.info("GET /api/duties/schedule - Ügyeleti naptár");
         List<Map<String, Object>> schedule = dutyService.generateAndGetOnCallCalendar();
         return ResponseEntity.ok(schedule);
     }

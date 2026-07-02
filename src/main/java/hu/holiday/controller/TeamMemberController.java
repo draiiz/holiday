@@ -25,7 +25,7 @@ public class TeamMemberController {
      */
     @GetMapping
     public ResponseEntity<List<TeamMember>> getAllTeamMembers(){
-        log.info("GET /api/xcite/team-members - Összes csapattag");
+        log.info("GET /api/team-members - Összes csapattag");
         List<TeamMember> members = teamMemberService.getAllTeamMember();
         return ResponseEntity.ok(members);
     }
